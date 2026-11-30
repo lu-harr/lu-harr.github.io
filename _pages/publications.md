@@ -135,15 +135,38 @@ publication_links:
 ## First-author publications
 
 {% assign publications = site.data.orcid_works %}
-{% assign first_author_publications = publications | where: "first_author", true | sort: "sort_date" | reverse %}
-{% assign other_publications = publications | where: "first_author", false | sort: "sort_date" | reverse %}
-{% include orcid_publication_list.html works=first_author_publications %}
+{% assign sorted_publications = publications | sort: "sort_date" | reverse %}
+<ul>
+{% for work in sorted_publications %}
+  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" %}
+  {% assign normalized_title = work.title | downcase %}
+  {% assign gupta_equal_contribution_paper = false %}
+  {% if normalized_doi == "10.1371/journal.pgph.0004717" or normalized_title contains "model-based geospatial surveillance system for antimalarial drug resistance" %}
+    {% assign gupta_equal_contribution_paper = true %}
+  {% endif %}
+  {% assign show_as_first_author = work.first_author %}
+  {% if gupta_equal_contribution_paper %}{% assign show_as_first_author = true %}{% endif %}
+  {% if show_as_first_author %}{% include orcid_publication_item.html work=work %}{% endif %}
+{% endfor %}
+</ul>
 
 \* Contributed equally
 
 ## Other publications
 
-{% include orcid_publication_list.html works=other_publications %}
+<ul>
+{% for work in sorted_publications %}
+  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" %}
+  {% assign normalized_title = work.title | downcase %}
+  {% assign gupta_equal_contribution_paper = false %}
+  {% if normalized_doi == "10.1371/journal.pgph.0004717" or normalized_title contains "model-based geospatial surveillance system for antimalarial drug resistance" %}
+    {% assign gupta_equal_contribution_paper = true %}
+  {% endif %}
+  {% assign show_as_first_author = work.first_author %}
+  {% if gupta_equal_contribution_paper %}{% assign show_as_first_author = true %}{% endif %}
+  {% unless show_as_first_author %}{% include orcid_publication_item.html work=work %}{% endunless %}
+{% endfor %}
+</ul>
 
 ## Poster library
 
