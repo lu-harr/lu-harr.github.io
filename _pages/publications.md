@@ -85,21 +85,52 @@ publication_links:
     opacity: 0.9;
   }
 
-  .highlight-card:hover img,
-  .highlight-card:focus-visible img {
-    transform: scale(1.03);
+  @media (hover: none), (pointer: coarse) {
+    .highlight-card::after,
+    .highlight-card__meta {
+      opacity: 1;
+    }
+
+    .highlight-card img {
+      transform: none;
+    }
   }
 
-  .highlight-card:hover::after,
-  .highlight-card:focus-visible::after,
-  .highlight-card:hover .highlight-card__meta,
-  .highlight-card:focus-visible .highlight-card__meta {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .highlight-card:hover img,
+    .highlight-card:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .highlight-card:hover::after,
+    .highlight-card:focus-visible::after,
+    .highlight-card:hover .highlight-card__meta,
+    .highlight-card:focus-visible .highlight-card__meta {
+      opacity: 1;
+    }
   }
 
   @media (max-width: 720px) {
     .highlights-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .highlight-card__title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      font-size: 0.58rem;
+      line-height: 1.15;
+    }
+
+    .highlight-card__subtitle {
+      font-size: 0.52rem;
+    }
+
+    .highlight-card__meta {
+      padding: 0.55rem 0.4rem 0.3rem;
     }
   }
 </style>
@@ -108,7 +139,7 @@ publication_links:
 
 <div class="highlights-grid">
   <a class="highlight-card" href="https://doi.org/10.64898/2026.03.03.26347488">
-    <img src="/assets/images/policy_k13.png" alt="Thumbnail for artemisinin resistance preprint">
+    <img src="/assets/images/policy_k13_thumbnail.jpg" alt="Thumbnail for artemisinin resistance preprint" width="600" height="600" loading="lazy" decoding="async">
     <div class="highlight-card__meta">
       <h3 class="highlight-card__title">Estimating the changing prevalence of molecular markers of artemisinin partial resistance in <i>Plasmodium falciparum</i> malaria in Sub-Saharan Africa</h3>
       <h3 class="highlight-card__subtitle"><i>MedRxiv</i></h3>
@@ -116,7 +147,7 @@ publication_links:
   </a>
 
   <a class="highlight-card" href="https://doi.org/10.1098/rsos.230641">
-    <img src="/assets/images/2024multicriteria.svg" alt="Thumbnail for multi-criteria surveillance paper">
+    <img src="/assets/images/2024multicriteria_thumbnail.png" alt="Thumbnail for multi-criteria surveillance paper" width="600" height="600" loading="lazy" decoding="async">
     <div class="highlight-card__meta">
       <h3 class="highlight-card__title">A multi-criteria framework for disease surveillance site selection: case study for <i>Plasmodium knowlesi</i> malaria in Indonesia</h3>
       <h3 class="highlight-card__subtitle"><i>Royal Society Open Science</i></h3>
@@ -124,7 +155,7 @@ publication_links:
   </a>
 
   <a class="highlight-card" href="https://doi.org/10.1371/journal.pntd.0014127">
-    <img src="/assets/images/jev_birds_vectors.tif" alt="Thumbnail for Japanese encephalitis habitat suitability paper">
+    <img src="/assets/images/jev_birds_vectors_thumbnail.jpg" alt="Thumbnail for Japanese encephalitis habitat suitability paper" width="600" height="600" loading="lazy" decoding="async">
     <div class="highlight-card__meta">
       <h3 class="highlight-card__title">A time-varying geospatial model of habitat suitability for Japanese encephalitis virus vectors and vertebrate hosts in Australia</h3>
       <h3 class="highlight-card__subtitle"><i>PLOS Neglected Tropical Diseases</i></h3>
