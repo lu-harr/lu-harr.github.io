@@ -10,5 +10,19 @@
         <img class="card-game__face card-game__front" src="{{ '/assets/cards/ada.png' | relative_url }}" alt="A Women in Maths card">
       </span>
     </button>
+    {% assign card_files = site.static_files | where_exp: "asset", "asset.path contains 'assets/cards/'" | sort: "path" %}
+    <script type="application/json" id="card-game-deck">[
+      {% assign first_card = true %}
+      {% for asset in card_files %}
+        {% assign filename = asset.path | split: "/" | last %}
+        {% if filename contains ".png" %}
+          {% unless filename contains "frontface" %}
+            {% unless first_card %},{% endunless %}
+            {{ asset.path | relative_url | jsonify }}
+            {% assign first_card = false %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+    ]</script>
   </section>
 </div>

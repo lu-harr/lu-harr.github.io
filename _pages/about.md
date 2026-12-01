@@ -58,21 +58,52 @@ title: "Hello"
     opacity: 0.9;
   }
 
-  .about-highlight-card:hover img,
-  .about-highlight-card:focus-visible img {
-    transform: scale(1.03);
+  @media (hover: hover) and (pointer: fine) {
+    .about-highlight-card:hover img,
+    .about-highlight-card:focus-visible img {
+      transform: scale(1.03);
+    }
+
+    .about-highlight-card:hover::after,
+    .about-highlight-card:focus-visible::after,
+    .about-highlight-card:hover .about-highlight-card__meta,
+    .about-highlight-card:focus-visible .about-highlight-card__meta {
+      opacity: 1;
+    }
   }
 
-  .about-highlight-card:hover::after,
-  .about-highlight-card:focus-visible::after,
-  .about-highlight-card:hover .about-highlight-card__meta,
-  .about-highlight-card:focus-visible .about-highlight-card__meta {
-    opacity: 1;
+  @media (hover: none), (pointer: coarse) {
+    .about-highlight-card::after,
+    .about-highlight-card .about-highlight-card__meta {
+      opacity: 1;
+    }
+
+    .about-highlight-card__title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
   }
 
   @media (max-width: 720px) {
     .about-highlights {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+
+    .about-highlight-card__meta {
+      padding: 0.55rem 0.4rem 0.3rem;
+    }
+
+    .about-highlight-card__title,
+    .about-highlight-card__subtitle {
+      font-size: 0.58rem;
+      line-height: 1.15;
+    }
+
+    .about-highlight-card__subtitle {
+      font-size: 0.52rem;
     }
   }
 </style>
@@ -87,7 +118,7 @@ resistance in <i>Plasmodium falciparum</i> malaria in Africa.
 
 <div class="about-highlights">
   <a class="about-highlight-card" href="https://doi.org/10.64898/2026.03.03.26347488">
-    <img src="/assets/images/policy_k13.png" alt="Thumbnail for artemisinin resistance preprint">
+    <img src="/assets/images/policy_k13_thumbnail.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Thumbnail for artemisinin resistance preprint">
     <div class="about-highlight-card__meta">
       <h3 class="about-highlight-card__title">Estimating the changing prevalence of molecular markers of artemisinin partial resistance in <i>Plasmodium falciparum</i> malaria in Sub-Saharan Africa</h3>
       <h3 class="about-highlight-card__subtitle"><i>MedRxiv</i></h3>
@@ -95,7 +126,7 @@ resistance in <i>Plasmodium falciparum</i> malaria in Africa.
   </a>
 
   <a class="about-highlight-card" href="https://doi.org/10.1098/rsos.230641">
-    <img src="/assets/images/2024multicriteria.svg" alt="Thumbnail for multi-criteria surveillance paper">
+    <img src="/assets/images/2024multicriteria_thumbnail.png" width="600" height="600" loading="lazy" decoding="async" alt="Thumbnail for multi-criteria surveillance paper">
     <div class="about-highlight-card__meta">
       <h3 class="about-highlight-card__title">A multi-criteria framework for disease surveillance site selection: case study for <i>Plasmodium knowlesi</i> malaria in Indonesia</h3>
       <h3 class="about-highlight-card__subtitle"><i>Royal Society Open Science</i></h3>
@@ -103,7 +134,7 @@ resistance in <i>Plasmodium falciparum</i> malaria in Africa.
   </a>
 
   <a class="about-highlight-card" href="https://doi.org/10.1371/journal.pntd.0014127">
-    <img src="/assets/images/jev_birds_vectors.tif" alt="Thumbnail for Japanese encephalitis habitat suitability paper">
+    <img src="/assets/images/jev_birds_vectors_thumbnail.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Thumbnail for Japanese encephalitis habitat suitability paper">
     <div class="about-highlight-card__meta">
       <h3 class="about-highlight-card__title">A time-varying geospatial model of habitat suitability for Japanese encephalitis virus vectors and vertebrate hosts in Australia</h3>
       <h3 class="about-highlight-card__subtitle"><i>PLOS Neglected Tropical Diseases</i></h3>

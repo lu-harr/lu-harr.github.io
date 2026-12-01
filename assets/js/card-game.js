@@ -9,14 +9,11 @@
   var card = modal.querySelector(".card-game");
   var front = modal.querySelector(".card-game__front");
   var closeButton = modal.querySelector(".card-game-modal__close");
+  var deckElement = modal.querySelector("#card-game-deck");
   var previousFocus = null;
-  var currentCardName = null;
+  var currentCardSrc = null;
   var flipTimer = null;
-  var cards = [
-    { src: "/assets/cards/ada.png", name: "Ada Lovelace" },
-    { src: "/assets/cards/florence.png", name: "Florence Nightingale" },
-    { src: "/assets/cards/katherine.png", name: "Katherine Johnson" }
-  ];
+  var cards = deckElement ? JSON.parse(deckElement.textContent) : [];
 
   if (trigger) {
     trigger.setAttribute("aria-label", "Open the Women in Maths card game");
@@ -28,7 +25,7 @@
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("card-game-open");
       window.clearTimeout(flipTimer);
-      currentCardName = null;
+      currentCardSrc = null;
       card.classList.remove("is-flipped");
       card.setAttribute("aria-label", "Flip the card");
       closeButton.focus();
@@ -49,11 +46,12 @@
 
   function drawCard() {
     var availableCards = cards.filter(function (candidate) {
-      return candidate.name !== currentCardName;
+      return candidate !== currentCardSrc;
     });
+    if (!availableCards.length) return;
     var selected = availableCards[Math.floor(Math.random() * availableCards.length)];
-    currentCardName = selected.name;
-    front.src = selected.src;
+    currentCardSrc = selected;
+    front.src = selected;
     front.alt = "Clues about a mathematician; flip the card to read them";
     card.classList.add("is-flipped");
     card.setAttribute("aria-label", "Show another card");
@@ -63,7 +61,6 @@
     if (card.classList.contains("is-flipped")) {
       card.classList.remove("is-flipped");
       card.setAttribute("aria-label", "Flip the card to reveal the clues");
-      currentCardName = null;
       return;
     }
 
