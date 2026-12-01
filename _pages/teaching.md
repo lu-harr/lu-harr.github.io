@@ -8,6 +8,8 @@ Here's an archive of bits and bobs I've made up for workshops and tutoring. Adde
 
 ## Mapping and spatial data in R
 
+- <a href="/teaching/mapping_molecular_surveillance">Mapping molecular surveillance data</a>, December 2026  
+How to map molecular surveillance of the malaria parasite (*IDDO data dojo*)
 - <a href="/teaching/chloropleths_101">How to make a nice chloropleth map</a>, March 2026  
 How to plot polygons and rasters in base graphics and `ggplot2`
 - <a href="/teaching/map_demo">How much malaria is there?</a>, September 2025  
