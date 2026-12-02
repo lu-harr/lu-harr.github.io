@@ -48,6 +48,25 @@
   cursor: pointer;
 }
 
+.card-game-modal__info {
+  position: absolute;
+  top: 0.72rem;
+  left: 0.75rem;
+  display: inline-grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
 .card-game {
   display: block;
   width: min(72vw, 17rem);
@@ -62,7 +81,8 @@
 }
 
 .card-game:focus-visible,
-.card-game-modal__close:focus-visible {
+.card-game-modal__close:focus-visible,
+.card-game-modal__info:focus-visible {
   outline: 3px solid #f2c14e;
   outline-offset: 4px;
 }
