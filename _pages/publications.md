@@ -169,10 +169,9 @@ publication_links:
 {% assign sorted_publications = publications | sort: "sort_date" | reverse %}
 <ul>
 {% for work in sorted_publications %}
-  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
-  {% assign normalized_title = work.title | downcase %}
+  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
   {% assign gupta_equal_contribution_paper = false %}
-  {% if normalized_doi == "10.1371/journal.pgph.0004717" or normalized_title contains "model-based geospatial surveillance system for antimalarial drug resistance" %}
+  {% if normalized_doi == "10.1371/journal.pgph.0004717" %}
     {% assign gupta_equal_contribution_paper = true %}
   {% endif %}
   {% assign show_as_first_author = work.first_author %}
@@ -187,10 +186,9 @@ publication_links:
 
 <ul>
 {% for work in sorted_publications %}
-  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
-  {% assign normalized_title = work.title | downcase %}
+  {% assign normalized_doi = work.doi | downcase | strip | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
   {% assign gupta_equal_contribution_paper = false %}
-  {% if normalized_doi == "10.1371/journal.pgph.0004717" or normalized_title contains "model-based geospatial surveillance system for antimalarial drug resistance" %}
+  {% if normalized_doi == "10.1371/journal.pgph.0004717" %}
     {% assign gupta_equal_contribution_paper = true %}
   {% endif %}
   {% assign show_as_first_author = work.first_author %}
@@ -199,7 +197,7 @@ publication_links:
 {% endfor %}
 </ul>
 
-## Poster library
+## Posters
 
 {% include gallery %}
 

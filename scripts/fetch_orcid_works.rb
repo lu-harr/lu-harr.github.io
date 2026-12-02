@@ -58,8 +58,9 @@ selected_works = groups.filter_map do |group|
   doi = summary.dig("external-ids", "external-id")&.find do |external_id|
     external_id["external-id-type"] == "doi"
   end&.dig("external-id-value")
-  doi = doi&.strip&.downcase&.sub(%r{\Ahttps?://(?:dx\.)?doi\.org/}, "")&.sub(/\Adoi:\s*/, "")
+  doi = doi&.strip&.downcase&.sub(%r{\Ahttps?://(?:dx\.)?doi\.org/}, "")&.sub(/\Adoi:\s*/, "")&.sub(/\.$/, "")
   url = summary.dig("url", "value")
+  url = url.sub(/\.$/, "") if url && doi && url.downcase.include?(doi)
   url = "https://doi.org/#{doi}" if (url.nil? || url.empty?) && doi && !doi.empty?
   month = date.dig("month", "value").to_i
   day = date.dig("day", "value").to_i
@@ -78,8 +79,7 @@ selected_works = groups.filter_map do |group|
 end
 
 works = selected_works.map do |summary|
-  normalized_title = summary["title"].downcase.gsub(/[^a-z0-9]+/, " ").strip
-  equal_contribution_paper = summary["doi"] == equal_contribution_doi || normalized_title.include?("model based geospatial surveillance system for antimalarial drug resistance")
+  equal_contribution_paper = summary["doi"] == equal_contribution_doi
   detail_uri = URI("https://pub.orcid.org/v3.0/#{orcid_id}/work/#{summary.fetch("put_code")}")
   detail_request = Net::HTTP::Get.new(detail_uri)
   detail_request["Accept"] = "application/json"
