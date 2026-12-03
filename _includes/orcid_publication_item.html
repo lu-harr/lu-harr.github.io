@@ -6,7 +6,6 @@
 {% endif %}
 <li>
   {% if work.url %}<a href="{{ work.url | escape }}">{{ work.title | escape }}</a>{% else %}{{ work.title | escape }}{% endif %}{% if work.preprint %} <em>(preprint)</em>{% endif %}
-  <code class="publication-normalized-doi">{{ normalized_doi | escape }}</code>
   {% if work.authors and work.authors.size > 0 %}<br>
     {% for author in work.authors limit:10 %}
       {% assign equal_contribution_author = author.equal_contribution %}

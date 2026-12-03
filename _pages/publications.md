@@ -171,7 +171,7 @@ publication_links:
 {% for work in sorted_publications %}
   {% assign normalized_doi = work.doi | downcase | strip | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
   {% assign gupta_equal_contribution_paper = false %}
-  {% if normalized_doi == "10.1371/journal.pgph.0004717" %}
+  {% if normalized_doi == "10.1101/2025.05.15.25327572" %}
     {% assign gupta_equal_contribution_paper = true %}
   {% endif %}
   {% assign show_as_first_author = work.first_author %}
@@ -188,7 +188,7 @@ publication_links:
 {% for work in sorted_publications %}
   {% assign normalized_doi = work.doi | downcase | strip | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
   {% assign gupta_equal_contribution_paper = false %}
-  {% if normalized_doi == "10.1371/journal.pgph.0004717" %}
+  {% if normalized_doi == "10.1101/2025.05.15.25327572" %}
     {% assign gupta_equal_contribution_paper = true %}
   {% endif %}
   {% assign show_as_first_author = work.first_author %}
