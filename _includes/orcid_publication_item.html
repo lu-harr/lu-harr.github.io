@@ -1,7 +1,7 @@
 {% assign work = include.work %}
 {% assign normalized_doi = work.doi | downcase | strip | remove: "https://dx.doi.org/" | remove: "http://dx.doi.org/" | remove: "https://doi.org/" | remove: "http://doi.org/" | remove: "doi:" | remove_last: "." %}
 {% assign gupta_equal_contribution_paper = false %}
-{% if normalized_doi == "10.1371/journal.pgph.0004717" %}
+{% if normalized_doi == "10.1101/2025.05.15.25327572" %}
   {% assign gupta_equal_contribution_paper = true %}
 {% endif %}
 <li>
@@ -10,7 +10,8 @@
     {% for author in work.authors limit:10 %}
       {% assign equal_contribution_author = author.equal_contribution %}
       {% if gupta_equal_contribution_paper %}
-        {% if author.is_self or author.surname == "Gupta" %}{% assign equal_contribution_author = true %}{% endif %}
+        {% assign equal_contribution_author = false %}
+        {% if forloop.index <= 2 %}{% assign equal_contribution_author = true %}{% endif %}
       {% endif %}
       {% if author.is_self %}<strong>{{ author.name | escape }}</strong>{% else %}{{ author.name | escape }}{% endif %}{% if equal_contribution_author %}*{% endif %}{% unless forloop.last %}, {% endunless %}
     {% endfor %}{% if work.authors.size > 10 %}, et al.{% endif %}
